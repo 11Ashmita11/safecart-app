@@ -1,0 +1,101 @@
+<!-- File: public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SafeCart Demo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f9fcff;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+      padding: 1em;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      background: white;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 1em;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .trust {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: #e7f6f2;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .receipt {
+      background: #e9f9f1;
+      padding: 1em;
+      border-radius: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="formContainer">
+    <h2>🛒 SafeCart Checkout</h2>
+    <input id="name" placeholder="Name" required />
+    <input id="email" placeholder="Email" required />
+    <input id="card" placeholder="Card Number" required />
+    <button onclick="submitForm()">Pay Securely 🔒</button>
+  </div>
+
+  <div class="container receipt" id="receiptContainer" style="display: none;">
+    <h3>🎉 Payment Successful</h3>
+    <p>🧾 Privacy Receipt</p>
+    <p><strong>Name:</strong> <span id="rName"></span></p>
+    <p><strong>Email:</strong> <span id="rEmail"></span></p>
+    <p><strong>Card:</strong> Not stored</p>
+    <p>You can request deletion anytime.</p>
+  </div>
+
+  <div class="trust">
+    <p>🔐 Data Encrypted</p>
+    <p>❌ No Third-party Sharing</p>
+    <p>📜 Privacy Policy Available</p>
+  </div>
+
+  <script>
+    function submitForm() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+
+      if (!name || !email) {
+        alert("Please fill all details.");
+        return;
+      }
+
+      document.getElementById('formContainer').style.display = 'none';
+      document.getElementById('receiptContainer').style.display = 'block';
+      document.getElementById('rName').innerText = name;
+      document.getElementById('rEmail').innerText = email;
+    }
+  </script>
+</body>
+</html>
